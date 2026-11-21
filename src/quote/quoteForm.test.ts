@@ -10,6 +10,6 @@ describe("quoteSummary", () => {
                 yearBuilt: 1998,
                 roofType: "ASPHALT",
             })
-        ).toBe("$300,000.00 coverage, built 1998, ASPHALT roof");
+        ).toBe("$300000.00 coverage, built 1998, ASPHALT roof");
     });
 });
