@@ -1,4 +1,4 @@
-type FieldEvent = 'field:constructed' | 'field:resolved' | 'field:registered';
+type FieldEvent = "field:constructed" | "field:resolved" | "field:registered";
 type Listener = (payload: Record<string, unknown>) => void;
 
 /**
@@ -7,25 +7,25 @@ type Listener = (payload: Record<string, unknown>) => void;
  * without coupling field definitions to those concerns.
  */
 export class FieldEventBus {
-  private static instance: FieldEventBus | undefined;
-  private readonly listeners = new Map<FieldEvent, Set<Listener>>();
+    private static instance: FieldEventBus | undefined;
+    private readonly listeners = new Map<FieldEvent, Set<Listener>>();
 
-  private constructor() {}
+    private constructor() {}
 
-  static getInstance(): FieldEventBus {
-    if (!FieldEventBus.instance) {
-      FieldEventBus.instance = new FieldEventBus();
+    static getInstance(): FieldEventBus {
+        if (!FieldEventBus.instance) {
+            FieldEventBus.instance = new FieldEventBus();
+        }
+        return FieldEventBus.instance;
     }
-    return FieldEventBus.instance;
-  }
 
-  on(event: FieldEvent, listener: Listener): () => void {
-    if (!this.listeners.has(event)) this.listeners.set(event, new Set());
-    this.listeners.get(event)!.add(listener);
-    return () => this.listeners.get(event)?.delete(listener);
-  }
+    on(event: FieldEvent, listener: Listener): () => void {
+        if (!this.listeners.has(event)) this.listeners.set(event, new Set());
+        this.listeners.get(event)!.add(listener);
+        return () => this.listeners.get(event)?.delete(listener);
+    }
 
-  emit(event: FieldEvent, payload: Record<string, unknown>): void {
-    this.listeners.get(event)?.forEach((l) => l(payload));
-  }
+    emit(event: FieldEvent, payload: Record<string, unknown>): void {
+        this.listeners.get(event)?.forEach((l) => l(payload));
+    }
 }

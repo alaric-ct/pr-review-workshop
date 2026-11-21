@@ -1,4 +1,4 @@
-import { Quote } from '../../quoteSchema';
+import { Quote } from "../../quoteSchema";
 
 /**
  * Canonical field kinds supported by the Field Engine.
@@ -6,27 +6,28 @@ import { Quote } from '../../quoteSchema';
  * (e.g. date pickers, geolocation, file uploads, multi-step wizards).
  */
 export enum FieldKind {
-  Text = 'text',
-  Number = 'number',
-  Select = 'select',
+    Text = "text",
+    Number = "number",
+    Select = "select",
 }
 
 export type FieldKey = keyof Quote;
 
 export interface FieldMetadata {
-  readonly key: FieldKey;
-  readonly labelKey: string; // i18n key, resolved by the LabelResolver
-  readonly kind: FieldKind;
-  readonly order: number;
-  readonly version: number; // schema versioning for future migrations
-  readonly featureFlag?: string;
-  readonly tags?: ReadonlyArray<string>;
+    readonly key: FieldKey;
+    readonly labelKey: string; // i18n key, resolved by the LabelResolver
+    readonly kind: FieldKind;
+    readonly order: number;
+    readonly version: number; // schema versioning for future migrations
+    readonly featureFlag?: string;
+    readonly tags?: ReadonlyArray<string>;
 }
 
 export interface ResolvedField {
-  name: FieldKey;
-  label: string;
-  type: 'text' | 'number' | 'select';
+    name: FieldKey;
+    label: string;
+    type: "text" | "number" | "select";
 }
 
-export type ValidationResult = { valid: true } | { valid: false; errors: string[] };
+export type ValidationResult =
+    { valid: true } | { valid: false; errors: string[] };
