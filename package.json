@@ -9,7 +9,7 @@
     "format": "prettier --write \"src/**/*.ts\""
   },
   "dependencies": {
-    "axios": "^0.27.2",
+    "axios": "^1.7.7",
     "zod": "^3.23.8"
   },
   "devDependencies": {
